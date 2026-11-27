@@ -1,0 +1,16 @@
+extends ../layout
+
+block content
+  h1 Nueva bicicleta
+  form.form(method='post', action='/bicicletas/create')
+    label(for='code') Code
+    input#code(type='number', name='code', required)
+    label(for='color') Color
+    input#color(type='text', name='color', required)
+    label(for='modelo') Modelo
+    input#modelo(type='text', name='modelo', required)
+    label(for='lat') Latitud
+    input#lat(type='text', name='lat', value='-34.6037', required)
+    label(for='lng') Longitud
+    input#lng(type='text', name='lng', value='-58.3816', required)
+    button.btn(type='submit') Guardar

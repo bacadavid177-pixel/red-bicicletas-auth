@@ -1,0 +1,16 @@
+extends layout
+
+block content
+  h1= title
+  p Welcome to #{title}
+  p.lead Mapa de la red de bicicletas centrado en Buenos Aires (Obelisco).
+  #main_map
+  p.hint La API REST
+    code  /api/bicicletas
+    |  está protegida con JWT. Obtén un token en
+    code  POST /api/auth/authenticate
+    | .
+
+block scripts
+  script#bicis-data(type='application/json')!= bicisJson
+  script(src='/javascripts/map.js')

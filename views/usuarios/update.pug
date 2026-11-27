@@ -1,0 +1,12 @@
+extends ../layout
+
+block content
+  h1 Editar usuario
+  form.form(method='post', action='/usuarios/' + usuario.id + '/update')
+    label(for='nombre') Nombre
+    input#nombre(type='text', name='nombre', value=usuario.nombre, required)
+    if errors.nombre
+      span.error= errors.nombre.message
+    label Email
+    input(type='email', value=usuario.email, disabled)
+    button.btn(type='submit') Actualizar

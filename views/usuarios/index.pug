@@ -1,0 +1,23 @@
+extends ../layout
+
+block content
+  h1 Usuarios
+  a.btn(href='/usuarios/create') Nuevo usuario
+  table
+    thead
+      tr
+        th Nombre
+        th Email
+        th Verificado
+        th Acciones
+    tbody
+      each usuario in usuarios
+        tr
+          td= usuario.nombre
+          td= usuario.email
+          td= usuario.verificado ? 'Sí' : 'No'
+          td.actions
+            a.btn(href='/usuarios/' + usuario.id + '/update') Editar
+            form(method='post', action='/usuarios/' + usuario.id + '/delete')
+              input(type='hidden', name='id', value=usuario.id)
+              button.btn.danger(type='submit') Eliminar

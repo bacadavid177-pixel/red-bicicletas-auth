@@ -1,0 +1,16 @@
+extends ../layout
+
+block content
+  h1 Editar bicicleta #{bici.code}
+  form.form(method='post', action='/bicicletas/' + bici.code + '/update')
+    label(for='code') Code
+    input#code(type='number', name='code', value=bici.code, required)
+    label(for='color') Color
+    input#color(type='text', name='color', value=bici.color, required)
+    label(for='modelo') Modelo
+    input#modelo(type='text', name='modelo', value=bici.modelo, required)
+    label(for='lat') Latitud
+    input#lat(type='text', name='lat', value=bici.ubicacion[0], required)
+    label(for='lng') Longitud
+    input#lng(type='text', name='lng', value=bici.ubicacion[1], required)
+    button.btn(type='submit') Actualizar
